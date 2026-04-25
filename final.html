@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIET Lost & Found — Where Things Come Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C8102E;
+    --red-light: #e8193a;
+    --red-dark: #8b0b1f;
+    --gold: #F5A623;
+    --bg: #080c10;
+    --bg2: #0e1318;
+    --bg3: #141c24;
+    --card: #111820;
+    --card-hover: #161f28;
+    --border: rgba(200,16,46,0.18);
+    --border2: rgba(255,255,255,0.06);
+    --text: #f0f4f8;
+    --muted: #6b7a8d;
+    --muted2: #4a5568;
+    --white: #ffffff;
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --orange: #f97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,16,46,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,16,46,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Radial glow */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(ellipse, rgba(200,16,46,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,12,16,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 20px;
+  }
+
+  .logo-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* NIET Shield SVG-style logo in CSS */
+  .niet-shield {
+    width: 42px;
+    height: 50px;
+    flex-shrink: 0;
+  }
+
+  .logo-text-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+
+  .logo-sub {
+    font-size: 9px;
+    color: var(--red);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 36px;
+    background: var(--border);
+  }
+
+  .portal-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+
+  .portal-name span { color: var(--red); }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .nav-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    border: none;
+  }
+
+  .nav-btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid transparent;
+  }
+
+  .nav-btn-ghost:hover {
+    color: var(--text);
+    background: var(--bg3);
+    border-color: var(--border2);
+  }
+
+  .nav-btn-primary {
+    background: var(--red);
+    color: white;
+  }
+
+  .nav-btn-primary:hover {
+    background: var(--red-light);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(200,16,46,0.4);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 24px 60px;
+    text-align: center;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,16,46,0.1);
+    border: 1px solid rgba(200,16,46,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red-light);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeSlideDown 0.6s ease both;
+  }
+
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--red-light);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 16px;
+    animation: fadeSlideDown 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--red);
+  }
+
+  .hero-tagline {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 12px;
+    line-height: 1.6;
+    animation: fadeSlideDown 0.7s 0.2s ease both;
+  }
+
+  .trust-line {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: rgba(200,16,46,0.7);
+    margin-bottom: 48px;
+    animation: fadeSlideDown 0.7s 0.3s ease both;
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stats Row */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 56px;
+    animation: fadeSlideDown 0.7s 0.4s ease both;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--red); }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  /* ── SEARCH & FILTER BAR ── */
+  .search-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+  }
+
+  .search-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.5);
+  }
+
+  .search-box {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200,16,46,0.1);
+  }
+
+  .search-input::placeholder { color: var(--muted2); }
+
+  select.filter-select {
+    padding: 12px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 150px;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 7L11 1' stroke='%236b7a8d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+  }
+
+  select.filter-select:focus {
+    border-color: var(--red);
+  }
+
+  select.filter-select option { background: var(--bg2); }
+
+  .filter-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .chip:hover, .chip.active {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  .chip.lost.active { background: #ef4444; border-color: #ef4444; }
+  .chip.found.active { background: #22c55e; border-color: #22c55e; }
+
+  /* ── MAIN CONTENT ── */
+  .main-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .count-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  /* ── ITEMS GRID ── */
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .item-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    animation: cardIn 0.4s ease both;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .item-card:hover {
+    background: var(--card-hover);
+    border-color: rgba(200,16,46,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,16,46,0.1);
+  }
+
+  .card-top {
+    padding: 20px 20px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-icon.lost { background: rgba(239,68,68,0.15); }
+  .card-icon.found { background: rgba(34,197,94,0.15); }
+
+  .card-content { flex: 1; min-width: 0; }
+
+  .card-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 100px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+
+  .card-status.lost {
+    background: rgba(239,68,68,0.12);
+    color: #f87171;
+  }
+
+  .card-status.found {
+    background: rgba(34,197,94,0.12);
+    color: #4ade80;
+  }
+
+  .card-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-bottom {
+    padding: 12px 20px 16px;
+    border-top: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .card-location {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted2);
+  }
+
+  .contact-btn {
+    padding: 7px 16px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .contact-btn:hover {
+    background: var(--red-light);
+    box-shadow: 0 4px 16px rgba(200,16,46,0.4);
+  }
+
+  .resolved-tag {
+    padding: 5px 12px;
+    background: rgba(34,197,94,0.12);
+    color: #4ade80;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* Category badge on card */
+  .cat-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 4px 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.3s;
+    padding: 36px;
+  }
+
+  .modal-overlay.open .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border2);
+    background: var(--bg3);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { background: var(--red); color: white; border-color: var(--red); }
+
+  .type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: var(--bg3);
+    border-radius: 12px;
+    padding: 4px;
+  }
+
+  .type-btn {
+    padding: 12px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .type-btn.active.lost {
+    background: rgba(239,68,68,0.2);
+    color: #f87171;
+  }
+
+  .type-btn.active.found {
+    background: rgba(34,197,94,0.2);
+    color: #4ade80;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .form-input, .form-textarea, .form-select-styled {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-input:focus, .form-textarea:focus, .form-select-styled:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(200,16,46,0.1);
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted2); }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .submit-btn:hover {
+    background: var(--red-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,16,46,0.4);
+  }
+
+  /* Contact Modal */
+  .contact-modal {
+    max-width: 420px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--bg3);
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .contact-detail-icon {
+    font-size: 20px;
+    width: 36px;
+    text-align: center;
+  }
+
+  .contact-detail-info { flex: 1; }
+  .contact-detail-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-detail-value { font-size: 14px; font-weight: 500; color: var(--white); margin-top: 2px; }
+
+  /* Toast */
+  .toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toast {
+    padding: 14px 20px;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: toastIn 0.3s ease;
+    max-width: 320px;
+  }
+
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .toast.success { border-color: rgba(34,197,94,0.3); }
+  .toast.success .toast-icon { color: #4ade80; }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border2);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-trust {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .footer-trust em { color: var(--red); }
+
+  .footer-sub {
+    font-size: 12px;
+    color: var(--muted2);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .footer-dots {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .footer-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red);
+    opacity: 0.4;
+  }
+  .footer-dot:nth-child(2) { opacity: 0.7; }
+  .footer-dot:nth-child(3) { opacity: 1; }
+
+  .stat-divider {
+    width: 1px;
+    height: 40px;
+    background: var(--border2);
+    flex-shrink: 0;
+  }
+
+  .scan-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid rgba(200,16,46,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(200,16,46,0.08), rgba(245,166,35,0.08));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .scan-btn:hover {
+    border-color: var(--red);
+    color: white;
+    box-shadow: 0 4px 20px rgba(200,16,46,0.3);
+    transform: translateY(-1px);
+  }
+
+  .scan-btn:hover::before { opacity: 1; }
+
+  /* Scanner Modal */
+  .scan-preview-area {
+    border: 2px dashed var(--border);
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--bg3);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-preview-area:hover {
+    border-color: var(--red);
+    background: rgba(200,16,46,0.05);
+  }
+
+  .scan-preview-area img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 12px;
+    object-fit: contain;
+    display: none;
+  }
+
+  .scan-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .scan-icon-big {
+    font-size: 48px;
+    line-height: 1;
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    top: 0;
+    animation: scanLine 2.5s ease-in-out infinite;
+  }
+
+  @keyframes scanLine {
+    0% { top: 10%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 90%; opacity: 0; }
+  }
+
+  .scan-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .scan-action-btn {
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid var(--border2);
+  }
+
+  .scan-action-btn.camera {
+    background: var(--red);
+    color: white;
+    border-color: var(--red);
+  }
+
+  .scan-action-btn.camera:hover {
+    background: var(--red-light);
+    box-shadow: 0 4px 16px rgba(200,16,46,0.4);
+  }
+
+  .scan-action-btn.upload {
+    background: var(--bg3);
+    color: var(--text);
+  }
+
+  .scan-action-btn.upload:hover {
+    border-color: var(--red);
+    color: white;
+  }
+
+  .scan-result-label {
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 10px;
+    font-size: 13px;
+    color: #4ade80;
+    display: none;
+    text-align: left;
+  }
+
+  .scanned-img-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid var(--red);
+  }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 4px; }
+
+  @media (max-width: 640px) {
+    .stats-row { gap: 24px; }
+    .form-row { grid-template-columns: 1fr; }
+    .header-inner { gap: 10px; }
+    .nav-btn { padding: 7px 12px; font-size: 12px; }
+    .divider-v, .portal-name { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <!-- NIET Official Logo SVG -->
+      <svg class="niet-shield" viewBox="0 0 44 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shield body -->
+        <path d="M22 2L40 10V26C40 38 22 50 22 50C22 50 4 38 4 26V10L22 2Z" fill="url(#shieldGrad)"/>
+        <path d="M22 6L36 13V26C36 36 22 46.5 22 46.5C22 46.5 8 36 8 26V13L22 6Z" fill="url(#shieldInner)"/>
+        <!-- Letter N stylized -->
+        <path d="M13 18V34M13 18L29 34M29 18V34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+        <!-- Gold accent line at bottom of shield -->
+        <path d="M14 36C17 39 19.5 41 22 43C24.5 41 27 39 30 36" stroke="#F5A623" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+        <!-- Top star -->
+        <circle cx="22" cy="8.5" r="2" fill="white" opacity="0.9"/>
+        <defs>
+          <linearGradient id="shieldGrad" x1="22" y1="2" x2="22" y2="50" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E8193A"/>
+            <stop offset="1" stop-color="#8b0b1f"/>
+          </linearGradient>
+          <linearGradient id="shieldInner" x1="22" y1="6" x2="22" y2="46" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#C8102E" stop-opacity="0.3"/>
+            <stop offset="1" stop-color="#5a0615" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="logo-text-block">
+        <div class="logo-name">NIET</div>
+        <div class="logo-sub">Get Future Ready</div>
+      </div>
+    </div>
+    <div class="divider-v"></div>
+    <div class="portal-name">Lost &amp; <em>Found</em></div>
+    <nav>
+      <button class="nav-btn nav-btn-ghost" onclick="openModal('report')">+ Report Item</button>
+      <button class="nav-btn nav-btn-primary" onclick="scrollToItems()">Browse Items →</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    NIET Campus Portal — Greater Noida
+  </div>
+  <h1>Restoring Items,<br><em>Rebuilding Trust.</em></h1>
+  <p class="hero-tagline">
+    Report lost items, reunite found belongings, and keep our campus connected — one item at a time.
+  </p>
+  <p class="trust-line">"Every lost thing deserves to find its way home."</p>
+
+  <div class="stats-row" id="stats">
+    <div class="stat-item">
+      <div class="stat-num" id="stat-total">0<span>+</span></div>
+      <div class="stat-label">Items Listed</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-lost"><span style="color:#f87171">0</span></div>
+      <div class="stat-label">Lost Reports</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-found"><span style="color:#4ade80">0</span></div>
+      <div class="stat-label">Items Found</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <div class="stat-num" id="stat-resolved">0<span>%</span></div>
+      <div class="stat-label">Resolution Rate</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center">
+    <button class="nav-btn nav-btn-primary" style="font-size:15px;padding:14px 36px;border-radius:12px;font-family:'Playfair Display',serif;font-weight:600;letter-spacing:0.3px" onclick="openModal('report')">
+      🔍 Report Lost / Found Item
+    </button>
+    <button class="nav-btn scan-btn" style="font-size:15px;padding:14px 28px;border-radius:12px;font-family:'Playfair Display',serif;font-weight:600;letter-spacing:0.3px" onclick="openScanModal()">
+      📷 Scan &amp; Upload Item
+    </button>
+  </div>
+</section>
+
+<!-- SEARCH & FILTER -->
+<section class="search-section" id="items-section">
+  <div class="search-card">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="Search by item name, location, description..." oninput="renderItems()">
+    </div>
+    <select class="filter-select" id="categoryFilter" onchange="renderItems()">
+      <option value="">All Categories</option>
+      <option value="Electronics">📱 Electronics</option>
+      <option value="ID / Documents">🪪 ID / Documents</option>
+      <option value="Books / Notes">📚 Books / Notes</option>
+      <option value="Bag / Backpack">🎒 Bag / Backpack</option>
+      <option value="Keys">🔑 Keys</option>
+      <option value="Clothing">👕 Clothing</option>
+      <option value="Wallet / Purse">👜 Wallet / Purse</option>
+      <option value="Accessories">⌚ Accessories</option>
+      <option value="Sports Equipment">⚽ Sports Equipment</option>
+      <option value="Other">📦 Other</option>
+    </select>
+    <select class="filter-select" id="locationFilter" onchange="renderItems()">
+      <option value="">All Locations</option>
+      <option value="Main Building">Main Building</option>
+      <option value="Library">Library</option>
+      <option value="Canteen">Canteen</option>
+      <option value="Lab Block">Lab Block</option>
+      <option value="Hostel">Hostel</option>
+      <option value="Sports Ground">Sports Ground</option>
+      <option value="Parking Area">Parking Area</option>
+      <option value="Admin Block">Admin Block</option>
+      <option value="Auditorium">Auditorium</option>
+      <option value="Other">Other</option>
+    </select>
+    <div class="filter-chips">
+      <button class="chip active" id="chip-all" onclick="setTypeFilter('all')">All</button>
+      <button class="chip lost" id="chip-lost" onclick="setTypeFilter('lost')">🔴 Lost</button>
+      <button class="chip found" id="chip-found" onclick="setTypeFilter('found')">🟢 Found</button>
+    </div>
+  </div>
+</section>
+
+<!-- ITEMS GRID -->
+<main class="main-wrap">
+  <div class="section-header">
+    <h2 class="section-title">Recent Reports</h2>
+    <span class="count-badge" id="item-count">0 items</span>
+  </div>
+  <div class="items-grid" id="itemsGrid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-trust">Restoring Items, <em>Rebuilding Trust.</em></p>
+    <p class="footer-sub">NIET Lost & Found Portal — connecting students, one item at a time. Built for the NIET community, Greater Noida. All rights reserved.</p>
+    <div class="footer-dots">
+      <div class="footer-dot"></div>
+      <div class="footer-dot"></div>
+      <div class="footer-dot"></div>
+    </div>
+  </div>
+</footer>
+
+<!-- REPORT MODAL -->
+<div class="modal-overlay" id="reportModal" onclick="closeOnOverlay(event, 'reportModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modalTitle">Report an Item</h3>
+      <button class="modal-close" onclick="closeModal('reportModal')">✕</button>
+    </div>
+
+    <div class="type-toggle">
+      <button class="type-btn active lost" id="typeLost" onclick="selectType('lost')">🔴 I Lost Something</button>
+      <button class="type-btn found" id="typeFound" onclick="selectType('found')">🟢 I Found Something</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Item Name *</label>
+      <input type="text" class="form-input" id="itemName" placeholder="e.g. Blue Notebook, iPhone 13, NIET ID Card...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Category *</label>
+      <select class="form-input form-select-styled" id="itemCategory">
+        <option value="">Select a category</option>
+        <option>Electronics</option>
+        <option>ID / Documents</option>
+        <option>Books / Notes</option>
+        <option>Bag / Backpack</option>
+        <option>Keys</option>
+        <option>Clothing</option>
+        <option>Wallet / Purse</option>
+        <option>Accessories</option>
+        <option>Sports Equipment</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description *</label>
+      <textarea class="form-textarea" id="itemDesc" placeholder="Describe the item — colour, brand, any identifying features..."></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Location</label>
+        <select class="form-input form-select-styled" id="itemLocation">
+          <option value="">Where?</option>
+          <option>Main Building</option>
+          <option>Library</option>
+          <option>Canteen</option>
+          <option>Lab Block</option>
+          <option>Hostel</option>
+          <option>Sports Ground</option>
+          <option>Parking Area</option>
+          <option>Admin Block</option>
+          <option>Auditorium</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-input" id="itemDate">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-top:18px">
+      <label class="form-label">Your Name *</label>
+      <input type="text" class="form-input" id="personName" placeholder="Your full name">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Contact No. *</label>
+        <input type="tel" class="form-input" id="personPhone" placeholder="10-digit mobile">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label class="form-label">Branch / Year</label>
+        <input type="text" class="form-input" id="personBranch" placeholder="e.g. CSE 2nd Year">
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitItem()">Submit Report →</button>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-overlay" id="contactModal" onclick="closeOnOverlay(event, 'contactModal')">
+  <div class="modal contact-modal">
+    <div class="modal-header">
+      <h3 class="modal-title">Contact Details</h3>
+      <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+    </div>
+    <div id="contactDetails"></div>
+    <button class="submit-btn" style="background:var(--bg3);color:var(--text);margin-top:8px" onclick="closeModal('contactModal')">Close</button>
+  </div>
+</div>
+
+<!-- SCANNER MODAL -->
+<div class="modal-overlay" id="scanModal" onclick="closeOnOverlay(event, 'scanModal')">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <h3 class="modal-title">📷 Scan &amp; Upload Item</h3>
+      <button class="modal-close" onclick="closeModal('scanModal')">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6">
+      Take a photo or upload an image of the lost/found item. The image will be attached to your report for better identification.
+    </p>
+
+    <div class="scan-preview-area" id="scanDropArea" onclick="document.getElementById('scanFileInput').click()">
+      <div class="scan-line"></div>
+      <div class="scan-placeholder" id="scanPlaceholder">
+        <div class="scan-icon-big">🔍</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white)">Drop image or click to browse</div>
+        <div style="font-size:12px;color:var(--muted)">Supports JPG, PNG, WEBP — max 10 MB</div>
+      </div>
+      <img id="scanPreviewImg" alt="Preview" />
+    </div>
+
+    <div class="scan-actions">
+      <button class="scan-action-btn camera" onclick="openCamera()">📸 Use Camera</button>
+      <button class="scan-action-btn upload" onclick="document.getElementById('scanFileInput').click()">📂 Browse Files</button>
+    </div>
+
+    <input type="file" id="scanFileInput" accept="image/*" style="display:none" onchange="handleScanFile(event)">
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleScanFile(event)">
+
+    <div class="scan-result-label" id="scanResultLabel">
+      ✅ Image ready — proceed to fill the report form below
+    </div>
+
+    <div style="margin-top:20px;padding:14px;background:var(--bg3);border-radius:12px;display:none" id="scannedThumbRow">
+      <div style="display:flex;align-items:center;gap:12px">
+        <img class="scanned-img-thumb" id="scannedThumb" />
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--white)" id="scannedFileName">item_photo.jpg</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px" id="scannedFileSize">—</div>
+        </div>
+        <button onclick="clearScan()" style="margin-left:auto;background:transparent;border:1px solid var(--border2);color:var(--muted);padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px">✕ Remove</button>
+      </div>
+    </div>
+
+    <button class="submit-btn" style="margin-top:20px" onclick="proceedFromScan()">
+      📝 Proceed to Report Form →
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // ── STATE ──
+  let items = JSON.parse(localStorage.getItem('niet_lf_items') || '[]');
+  let activeType = 'all';
+  let currentType = 'lost';
+
+  // Seed sample data if empty
+  if (items.length === 0) {
+    items = [
+      {
+        id: Date.now() - 100000, type: 'lost', name: 'Blue HP Laptop Bag', category: 'Bag / Backpack',
+        desc: 'Dark blue HP branded laptop bag with a red keychain. Contains charger and notebooks inside.',
+        location: 'Library', date: '2026-04-23', personName: 'Arjun Sharma',
+        phone: '9876543210', branch: 'CSE 3rd Year', resolved: false, ts: Date.now() - 100000
+      },
+      {
+        id: Date.now() - 80000, type: 'found', name: 'NIET ID Card', category: 'ID / Documents',
+        desc: 'Found a NIET student ID card near the main building entrance. Name on card: Priya Verma.',
+        location: 'Main Building', date: '2026-04-24', personName: 'Rohit Kumar',
+        phone: '9123456780', branch: 'ECE 2nd Year', resolved: false, ts: Date.now() - 80000
+      },
+      {
+        id: Date.now() - 60000, type: 'lost', name: 'Black OnePlus Earphones', category: 'Electronics',
+        desc: 'OnePlus Bullets Wireless earphones, black colour. Lost somewhere near the canteen or lab block.',
+        location: 'Canteen', date: '2026-04-24', personName: 'Sneha Gupta',
+        phone: '8800112233', branch: 'IT 1st Year', resolved: false, ts: Date.now() - 60000
+      },
+      {
+        id: Date.now() - 40000, type: 'found', name: 'Bunch of Keys', category: 'Keys',
+        desc: 'Found a key ring with 4 keys and a small cycle lock key. Found in the hostel common room.',
+        location: 'Hostel', date: '2026-04-25', personName: 'Karan Singh',
+        phone: '9911223344', branch: 'ME 2nd Year', resolved: false, ts: Date.now() - 40000
+      },
+      {
+        id: Date.now() - 20000, type: 'lost', name: 'Physics Notes (Hand-written)', category: 'Books / Notes',
+        desc: 'A4 spiral notebook with hand-written physics notes for unit 3 and 4. Name written on cover.',
+        location: 'Lab Block', date: '2026-04-25', personName: 'Anjali Yadav',
+        phone: '7788991122', branch: 'B.Tech 1st Year', resolved: true, ts: Date.now() - 20000
+      },
+    ];
+    saveItems();
+  }
+
+  function saveItems() {
+    localStorage.setItem('niet_lf_items', JSON.stringify(items));
+    updateStats();
+  }
+
+  // ── STATS ──
+  function animateCount(el, target) {
+    let start = 0;
+    const duration = 800;
+    const step = timestamp => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / duration, 1);
+      const val = Math.floor(progress * target);
+      const eased = Math.floor(target * (1 - Math.pow(1 - progress, 3)));
+      el._setText(eased);
+      if (progress < 1) requestAnimationFrame(step);
+      else el._setText(target);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function updateStats() {
+    const lost = items.filter(i => i.type === 'lost').length;
+    const found = items.filter(i => i.type === 'found').length;
+    const resolved = items.filter(i => i.resolved).length;
+    const rate = items.length > 0 ? Math.round((resolved / items.length) * 100) : 0;
+
+    const totalEl = document.getElementById('stat-total');
+    const lostEl = document.getElementById('stat-lost');
+    const foundEl = document.getElementById('stat-found');
+    const resolvedEl = document.getElementById('stat-resolved');
+
+    totalEl._setText = v => { totalEl.innerHTML = v + '<span>+</span>'; };
+    lostEl._setText = v => { lostEl.innerHTML = '<span style="color:#f87171">' + v + '</span>'; };
+    foundEl._setText = v => { foundEl.innerHTML = '<span style="color:#4ade80">' + v + '</span>'; };
+    resolvedEl._setText = v => { resolvedEl.innerHTML = v + '<span>%</span>'; };
+
+    animateCount(totalEl, items.length);
+    animateCount(lostEl, lost);
+    animateCount(foundEl, found);
+    animateCount(resolvedEl, rate);
+  }
+
+  // ── CATEGORY EMOJI ──
+  const catEmoji = {
+    'Electronics': '📱', 'ID / Documents': '🪪', 'Books / Notes': '📚',
+    'Bag / Backpack': '🎒', 'Keys': '🔑', 'Clothing': '👕',
+    'Wallet / Purse': '👜', 'Accessories': '⌚', 'Sports Equipment': '⚽', 'Other': '📦'
+  };
+
+  function fmtDate(d) {
+    if (!d) return 'Unknown date';
+    const dt = new Date(d);
+    return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // ── RENDER ──
+  function renderItems() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const cat = document.getElementById('categoryFilter').value;
+    const loc = document.getElementById('locationFilter').value;
+
+    let filtered = items.filter(item => {
+      const matchType = activeType === 'all' || item.type === activeType;
+      const matchQ = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || (item.location && item.location.toLowerCase().includes(q));
+      const matchCat = !cat || item.category === cat;
+      const matchLoc = !loc || item.location === loc;
+      return matchType && matchQ && matchCat && matchLoc;
+    });
+
+    // Sort newest first
+    filtered.sort((a, b) => b.ts - a.ts);
+
+    const grid = document.getElementById('itemsGrid');
+    document.getElementById('item-count').textContent = filtered.length + ' item' + (filtered.length !== 1 ? 's' : '');
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">🔍</div>
+          <h3>Nothing found here</h3>
+          <p>Try adjusting your search or be the first to report!</p>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((item, i) => `
+      <div class="item-card" style="animation-delay:${i * 0.06}s">
+        <span class="cat-badge">${catEmoji[item.category] || '📦'} ${item.category || 'Other'}</span>
+        <div class="card-top">
+          <div class="card-icon ${item.type}">
+            ${item.type === 'lost' ? '🔴' : '🟢'}
+          </div>
+          <div class="card-content">
+            <div class="card-status ${item.type}">
+              <div class="card-status-dot"></div>
+              ${item.type === 'lost' ? 'LOST' : 'FOUND'}
+            </div>
+            <div class="card-title">${escHtml(item.name)}</div>
+            <div class="card-desc">${escHtml(item.desc)}</div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <div class="card-meta">
+            <div class="card-location">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              ${escHtml(item.location || 'Location not specified')}
+            </div>
+            <div class="card-date">${fmtDate(item.date)}</div>
+          </div>
+          ${item.resolved
+            ? `<span class="resolved-tag">✓ Resolved</span>`
+            : `<button class="contact-btn" onclick="showContact(${item.id})">Contact →</button>`
+          }
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function escHtml(s) {
+    if (!s) return '';
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── TYPE FILTER ──
+  function setTypeFilter(type) {
+    activeType = type;
+    ['all','lost','found'].forEach(t => {
+      const el = document.getElementById('chip-' + t);
+      el.classList.toggle('active', t === type);
+    });
+    renderItems();
+  }
+
+  // ── MODAL ──
+  function openModal(type) {
+    if (type === 'report') {
+      // Reset form
+      ['itemName','itemDesc','personName','personPhone','personBranch'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      ['itemCategory','itemLocation'].forEach(id => {
+        document.getElementById(id).selectedIndex = 0;
+      });
+      document.getElementById('itemDate').value = new Date().toISOString().split('T')[0];
+      selectType('lost');
+      document.getElementById('reportModal').classList.add('open');
+    }
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function closeOnOverlay(e, id) {
+    if (e.target === document.getElementById(id)) closeModal(id);
+  }
+
+  function selectType(type) {
+    currentType = type;
+    document.getElementById('typeLost').className = 'type-btn' + (type === 'lost' ? ' active lost' : '');
+    document.getElementById('typeFound').className = 'type-btn' + (type === 'found' ? ' active found' : '');
+    document.getElementById('modalTitle').textContent = type === 'lost' ? 'Report Lost Item' : 'Report Found Item';
+  }
+
+  // ── SUBMIT ──
+  function submitItem() {
+    const name = document.getElementById('itemName').value.trim();
+    const desc = document.getElementById('itemDesc').value.trim();
+    const personName = document.getElementById('personName').value.trim();
+    const phone = document.getElementById('personPhone').value.trim();
+
+    if (!name || !desc || !personName || !phone) {
+      showToast('⚠️ Please fill in all required fields.', 'error');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      showToast('⚠️ Please enter a valid 10-digit mobile number.', 'error');
+      return;
+    }
+
+    const item = {
+      id: Date.now(),
+      ts: Date.now(),
+      type: currentType,
+      name,
+      category: document.getElementById('itemCategory').value || 'Other',
+      desc,
+      location: document.getElementById('itemLocation').value,
+      date: document.getElementById('itemDate').value,
+      personName,
+      phone,
+      branch: document.getElementById('personBranch').value.trim(),
+      resolved: false
+    };
+
+    items.unshift(item);
+    saveItems();
+    renderItems();
+    closeModal('reportModal');
+    showToast('✅ Your report has been submitted! Other students can now see it.', 'success');
+    scrollToItems();
+  }
+
+  // ── CONTACT ──
+  function showContact(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+
+    const box = document.getElementById('contactDetails');
+    box.innerHTML = `
+      <div style="background:var(--bg3);border-radius:12px;padding:14px;margin-bottom:16px">
+        <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Item</div>
+        <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white)">${escHtml(item.name)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">${escHtml(item.desc)}</div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">👤</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Reported By</div>
+          <div class="contact-detail-value">${escHtml(item.personName)}${item.branch ? ' · ' + escHtml(item.branch) : ''}</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Mobile Number</div>
+          <div class="contact-detail-value" style="font-family:'JetBrains Mono',monospace">${escHtml(item.phone)}</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-info">
+          <div class="contact-detail-label">Location</div>
+          <div class="contact-detail-value">${escHtml(item.location || 'Not specified')}</div>
+        </div>
+      </div>
+      <a href="tel:${escHtml(item.phone)}" style="display:block;margin-top:4px">
+        <button class="submit-btn" style="margin-top:0">📞 Call Now</button>
+      </a>
+      <button class="submit-btn" style="background:transparent;border:1px solid var(--border2);color:var(--text);margin-top:8px" onclick="markResolved(${item.id})">✓ Mark as Resolved</button>
+    `;
+    document.getElementById('contactModal').classList.add('open');
+  }
+
+  function markResolved(id) {
+    const item = items.find(i => i.id === id);
+    if (item) {
+      item.resolved = true;
+      saveItems();
+      renderItems();
+      closeModal('contactModal');
+      showToast('🎉 Item marked as resolved! Great job!', 'success');
+    }
+  }
+
+  // ── TOAST ──
+  function showToast(msg, type = 'success') {
+    const el = document.createElement('div');
+    el.className = 'toast ' + type;
+    el.innerHTML = `<span class="toast-icon">${type === 'success' ? '✅' : '⚠️'}</span> ${msg}`;
+    document.getElementById('toastContainer').appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  // ── SCROLL ──
+  function scrollToItems() {
+    document.getElementById('items-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ── SCANNER ──
+  let scannedImageDataUrl = null;
+
+  function openScanModal() {
+    clearScan();
+    document.getElementById('scanModal').classList.add('open');
+  }
+
+  function handleScanFile(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      showToast('⚠️ File too large. Max size is 10 MB.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      scannedImageDataUrl = ev.target.result;
+      // Update preview area
+      const img = document.getElementById('scanPreviewImg');
+      img.src = scannedImageDataUrl;
+      img.style.display = 'block';
+      document.getElementById('scanPlaceholder').style.display = 'none';
+
+      // Show thumb row
+      document.getElementById('scannedThumb').src = scannedImageDataUrl;
+      document.getElementById('scannedFileName').textContent = file.name;
+      document.getElementById('scannedFileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+      document.getElementById('scannedThumbRow').style.display = 'block';
+      document.getElementById('scanResultLabel').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function openCamera() {
+    document.getElementById('cameraInput').click();
+  }
+
+  function clearScan() {
+    scannedImageDataUrl = null;
+    document.getElementById('scanPreviewImg').style.display = 'none';
+    document.getElementById('scanPreviewImg').src = '';
+    document.getElementById('scanPlaceholder').style.display = 'flex';
+    document.getElementById('scannedThumbRow').style.display = 'none';
+    document.getElementById('scanResultLabel').style.display = 'none';
+    document.getElementById('scanFileInput').value = '';
+    document.getElementById('cameraInput').value = '';
+  }
+
+  function proceedFromScan() {
+    if (!scannedImageDataUrl) {
+      showToast('⚠️ Please scan or upload an image first.', 'error');
+      return;
+    }
+    closeModal('scanModal');
+    openModal('report');
+    // Show image preview inside report form
+    setTimeout(() => {
+      let previewRow = document.getElementById('reportScanPreview');
+      if (!previewRow) {
+        previewRow = document.createElement('div');
+        previewRow.id = 'reportScanPreview';
+        previewRow.style.cssText = 'margin-bottom:16px;padding:12px;background:var(--bg3);border-radius:12px;border:1px solid rgba(34,197,94,0.2)';
+        previewRow.innerHTML = `
+          <div style="font-size:11px;color:#4ade80;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;font-weight:600">📷 Scanned Image Attached</div>
+          <img src="${scannedImageDataUrl}" style="width:80px;height:80px;border-radius:8px;object-fit:cover;border:2px solid var(--red)"/>
+          <span style="font-size:12px;color:var(--muted);margin-left:12px;vertical-align:middle">Image will be included in your report</span>
+        `;
+        const firstGroup = document.querySelector('#reportModal .type-toggle');
+        firstGroup.parentNode.insertBefore(previewRow, firstGroup.nextSibling);
+      } else {
+        previewRow.querySelector('img').src = scannedImageDataUrl;
+      }
+    }, 200);
+    showToast('✅ Image attached! Fill in the details below.', 'success');
+  }
+
+  // Drag-and-drop on scan area
+  document.addEventListener('DOMContentLoaded', () => {
+    const dropArea = document.getElementById('scanDropArea');
+    if (dropArea) {
+      dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.style.borderColor = 'var(--red)'; });
+      dropArea.addEventListener('dragleave', () => { dropArea.style.borderColor = ''; });
+      dropArea.addEventListener('drop', e => {
+        e.preventDefault();
+        dropArea.style.borderColor = '';
+        const file = e.dataTransfer.files[0];
+        if (file && file.type.startsWith('image/')) {
+          const fakeEvent = { target: { files: [file], value: '' } };
+          handleScanFile(fakeEvent);
+        }
+      });
+    }
+  });
+
+  // ── INIT ──
+  updateStats();
+  renderItems();
+  document.getElementById('itemDate').value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
